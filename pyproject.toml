@@ -1,0 +1,12 @@
+[project]
+name = "articles"
+version = "0.1.0"
+description = "AI-powered content generation multi-agent system"
+requires-python = ">=3.12"
+dependencies = [
+    "chainlit>=2.10.1",
+    "claude-agent-sdk",
+    "google-genai",
+    "python-dotenv",
+    "tavily-python",
+]

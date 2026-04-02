@@ -1,0 +1,93 @@
+/* Content Writer — Custom Theme */
+
+:root {
+  /* Muted, warm dark palette */
+  --primary: #c4956a;
+  --primary-light: #d4a57a;
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #242424;
+  --bg-surface: #2a2a2a;
+  --text-primary: #e8e0d8;
+  --text-secondary: #a8a098;
+  --border: #333;
+  --accent: #c4956a;
+}
+
+/* Assistant name in header */
+.MuiTypography-root.MuiTypography-h6 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Message bubbles — assistant */
+.message-assistant .message-content {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Code blocks in messages */
+.message-content pre {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+/* Starters grid */
+.starters-container {
+  max-width: 700px;
+}
+
+/* Step indicators (agent dispatches) — compact */
+.step-container {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  margin: 8px 0;
+}
+
+/* File upload area */
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.dropzone:hover {
+  border-color: var(--accent);
+}
+
+/* Input area */
+.composer-input textarea {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Inline images (generated covers) */
+.inline-image {
+  border-radius: 8px;
+  max-width: 100%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Welcome page markdown */
+.markdown-body {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.markdown-body h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}

@@ -1,0 +1,44 @@
+[project]
+user_env = []
+session_timeout = 3600
+user_session_timeout = 1296000
+cache = false
+persist_user_env = false
+mask_user_env = false
+allow_origins = ["*"]
+
+[features]
+unsafe_allow_html = false
+latex = false
+user_message_markdown = true
+user_message_autoscroll = true
+assistant_message_autoscroll = true
+auto_tag_thread = true
+edit_message = true
+allow_thread_sharing = false
+favorites = false
+
+[features.spontaneous_file_upload]
+    enabled = true
+    accept = ["image/*", "text/*", "application/json", "application/yaml", "application/x-yaml"]
+    max_files = 10
+    max_size_mb = 20
+
+[features.audio]
+    enabled = false
+
+[features.mcp]
+    enabled = false
+
+[UI]
+name = "Content Writer"
+description = "AI-powered content generation for blog posts, LinkedIn, and Twitter/X"
+default_theme = "dark"
+layout = "wide"
+cot = "tool_call"
+alert_style = "modern"
+confirm_new_chat = true
+custom_css = "/public/theme.css"
+
+[meta]
+generated_by = "2.10.1"
