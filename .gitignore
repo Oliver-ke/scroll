@@ -12,8 +12,11 @@ wheels/
 # Environment
 .env
 
-# Output directories content (keep dirs via .gitkeep)
-research/*.md
-blogs/*/
-linkedin/*/
-tweets/*/
+# Chainlit SQLite database
+.data/
+
+# Output content (keep dirs via .gitkeep)
+content/research/*.md
+content/blogs/*/
+content/linkedin/*/
+content/tweets/*/

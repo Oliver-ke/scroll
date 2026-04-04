@@ -25,7 +25,7 @@ Use this skill when asked to:
 ```
 task(
     subagent_type="researcher",
-    description="Research [TOPIC]. Save findings to research/[slug].md"
+    description="Research [TOPIC]. Save findings to content/research/[slug].md"
 )
 ```
 
@@ -33,7 +33,7 @@ Example:
 ```
 task(
     subagent_type="researcher",
-    description="Research the current state of AI agents in 2025. Save findings to research/ai-agents-2025.md"
+    description="Research the current state of AI agents in 2025. Save findings to content/research/ai-agents-2025.md"
 )
 ```
 
@@ -44,17 +44,17 @@ task(
 **Every blog post MUST have both a post AND a cover image:**
 
 ```
-blogs/
+content/blogs/
 └── <slug>/
     ├── post.md        # The blog post content
     └── hero.png       # REQUIRED: Generated cover image
 ```
 
-Example: A post about "AI Agents in 2025" → `blogs/ai-agents-2025/`
+Example: A post about "AI Agents in 2025" → `content/blogs/ai-agents-2025/`
 
 **You MUST complete all three steps:**
-1. Write the post to `blogs/<slug>/post.md`
-2. Generate a cover image using `generate_cover` and save to `blogs/<slug>/hero.png`
+1. Write the post to `content/blogs/<slug>/post.md`
+2. Generate a cover image using `generate_cover` and save to `content/blogs/<slug>/hero.png`
 3. Run `check_plagiarism` on the full post content
 
 **A blog post is NOT complete without its cover image and a passed plagiarism check.**
@@ -97,7 +97,7 @@ After writing the post, generate a cover image using the `generate_cover` tool, 
 generate_cover(prompt="A detailed description of the image...", slug="your-blog-slug")
 ```
 
-The tool saves the image to `blogs/<slug>/hero.png`.
+The tool saves the image to `content/blogs/<slug>/hero.png`.
 
 ## Plagiarism Check (Required)
 
@@ -148,8 +148,8 @@ Abstract visualization of a human silhouette profile merging with geometric neur
 ## Quality Checklist
 
 Before finishing:
-- [ ] Post saved to `blogs/<slug>/post.md`
-- [ ] Hero image generated at `blogs/<slug>/hero.png`
+- [ ] Post saved to `content/blogs/<slug>/post.md`
+- [ ] Hero image generated at `content/blogs/<slug>/hero.png`
 - [ ] Plagiarism check run and result is LOW (no matches)
 - [ ] Hook grabs attention in first 2 sentences
 - [ ] Each section has a clear purpose

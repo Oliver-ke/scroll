@@ -4,9 +4,14 @@ version = "0.1.0"
 description = "AI-powered content generation multi-agent system"
 requires-python = ">=3.12"
 dependencies = [
+    "aiosqlite>=0.22.1",
     "chainlit>=2.10.1",
     "claude-agent-sdk",
     "google-genai",
     "python-dotenv",
+    "sqlalchemy[asyncio]>=2.0.48",
     "tavily-python",
 ]
+
+[project.scripts]
+setup-db = "src.db:ensure_tables"

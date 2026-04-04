@@ -25,7 +25,7 @@ Use this skill when asked to:
 ```
 task(
     subagent_type="researcher",
-    description="Research [TOPIC]. Save findings to research/[slug].md"
+    description="Research [TOPIC]. Save findings to content/research/[slug].md"
 )
 ```
 
@@ -33,7 +33,7 @@ Example:
 ```
 task(
     subagent_type="researcher",
-    description="Research renewable energy trends in 2025. Save findings to research/renewable-energy.md"
+    description="Research renewable energy trends in 2025. Save findings to content/research/renewable-energy.md"
 )
 ```
 
@@ -45,7 +45,7 @@ task(
 
 **LinkedIn posts:**
 ```
-linkedin/
+content/linkedin/
 └── <slug>/
     ├── post.md        # The post content
     └── image.png      # REQUIRED: Generated visual
@@ -53,13 +53,13 @@ linkedin/
 
 **Twitter/X threads:**
 ```
-tweets/
+content/tweets/
 └── <slug>/
     ├── thread.md      # The thread content
     └── image.png      # REQUIRED: Generated visual
 ```
 
-Example: A LinkedIn post about "prompt engineering" → `linkedin/prompt-engineering/`
+Example: A LinkedIn post about "prompt engineering" → `content/linkedin/prompt-engineering/`
 
 **You MUST complete all three steps:**
 1. Write the content to the appropriate path
@@ -198,7 +198,7 @@ Two overlapping translucent circles, one blue one orange, creating a glowing int
 ## Quality Checklist
 
 Before finishing:
-- [ ] Post saved to `linkedin/<slug>/post.md` or `tweets/<slug>/thread.md`
+- [ ] Post saved to `content/linkedin/<slug>/post.md` or `content/tweets/<slug>/thread.md`
 - [ ] Image generated alongside the post
 - [ ] Plagiarism check run and result is LOW (no matches)
 - [ ] First line hooks attention
