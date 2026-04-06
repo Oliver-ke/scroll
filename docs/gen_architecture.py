@@ -10,8 +10,7 @@ from diagrams.aws.integration import SNS
 from diagrams.aws.security import SecretsManager
 from diagrams.aws.compute import ECR
 from diagrams.onprem.client import User
-from diagrams.custom import Custom
-from diagrams.programming.framework import FastAPI
+from diagrams.onprem.network import Caddy
 
 graph_attr = {
     "fontsize": "14",
@@ -43,7 +42,8 @@ with Diagram(
 
     with Cluster("ECS Fargate", graph_attr={"bgcolor": "#fff5f5"}):
         with Cluster("Container"):
-            chainlit = Fargate("Chainlit App\n(port 8000)")
+            caddy = Caddy("Caddy\nTLS :443")
+            chainlit = Fargate("Chainlit App\n(localhost:8000)")
             litestream = Database("Litestream\n+ SQLite")
 
         with Cluster("AI Agents"):
@@ -66,8 +66,9 @@ with Diagram(
     # User flow
     user >> Edge(label="HTTPS") >> cf
     cf >> Edge(label="origin") >> router
-    router >> Edge(label="302 redirect\nto public IP", color="blue") >> chainlit
-    router >> Edge(label="wake", style="dashed", color="green") >> chainlit
+    router >> Edge(label="302 redirect\nto HTTPS IP", color="blue") >> caddy
+    router >> Edge(label="wake", style="dashed", color="green") >> caddy
+    caddy >> Edge(label="reverse proxy") >> chainlit
 
     # App internals
     chainlit >> orchestrator

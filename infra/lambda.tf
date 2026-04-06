@@ -19,7 +19,6 @@ resource "aws_lambda_function" "router" {
     variables = {
       ECS_CLUSTER = aws_ecs_cluster.main.name
       ECS_SERVICE = aws_ecs_service.app.name
-      APP_PORT    = tostring(var.container_port)
     }
   }
 }

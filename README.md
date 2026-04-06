@@ -1,8 +1,10 @@
 # Scroll
 
-A human-in-the-loop content generation system. Every piece of content starts with interactive questions that draw out the writer's real experience, opinions, and unique angle — not generic AI output. The system researches, writes, and polishes based on what *you* actually know, so the result reads as something you wrote, not something a machine guessed at.
+A human-in-the-loop content writer assistant. Every piece of content starts with interactive questions that draw out the writer's real experience, opinions, and unique angle — not generic AI output. The system researches, writes, and polishes based on what *you* actually know, so the result reads as something you wrote, not something a machine guessed at.
 
 Supports blog posts, LinkedIn posts, and Twitter/X threads with automated research, image generation, and plagiarism checking.
+
+![App UI](docs/app_ui.png)
 
 ![Architecture](docs/architecture.png)
 
@@ -91,10 +93,13 @@ aws ecs update-service --cluster scroll --service scroll --force-new-deployment 
 
 Infrastructure: CloudFront → Lambda Function URL (router) → ECS Fargate. Estimated cost: ~$6/month at low traffic.
 
+TLS is handled by Caddy (reverse proxy) inside the container with a self-signed certificate. On first visit after a redirect to the Fargate IP, the browser will show a "Your connection is not private" warning — click **Advanced → Proceed** to continue. The connection is fully encrypted.
+
 ## Tech Stack
 
 - **UI**: [Chainlit](https://chainlit.io)
 - **Agents**: [Claude Agent SDK](https://docs.anthropic.com/en/docs/agents/claude-agent-sdk)
 - **Models**: Claude Sonnet (orchestrator + writer), Claude Haiku (researcher)
 - **Tools**: Tavily (search), Google Gemini (images)
+- **TLS**: Caddy (self-signed cert, auto-generated at container start)
 - **Infra**: ECS Fargate, CloudFront, Lambda, S3, Litestream, Terraform

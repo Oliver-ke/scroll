@@ -14,7 +14,6 @@ ec2 = boto3.client("ec2")
 
 CLUSTER = os.environ["ECS_CLUSTER"]
 SERVICE = os.environ["ECS_SERVICE"]
-APP_PORT = os.environ.get("APP_PORT", "8000")
 
 
 def get_fargate_public_ip():
@@ -87,7 +86,7 @@ def handler(event, context):
         if ip:
             path = event.get("rawPath", "/")
             query = event.get("rawQueryString", "")
-            location = f"http://{ip}:{APP_PORT}{path}"
+            location = f"https://{ip}{path}"
             if query:
                 location += f"?{query}"
 

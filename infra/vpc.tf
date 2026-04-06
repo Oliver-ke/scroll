@@ -50,9 +50,9 @@ resource "aws_security_group" "ecs" {
   vpc_id      = aws_vpc.main.id
 
   ingress {
-    description = "Chainlit app port"
-    from_port   = var.container_port
-    to_port     = var.container_port
+    description = "HTTPS (Caddy TLS proxy)"
+    from_port   = 443
+    to_port     = 443
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }

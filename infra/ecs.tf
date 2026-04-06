@@ -26,10 +26,16 @@ resource "aws_ecs_task_definition" "app" {
       image     = "${aws_ecr_repository.app.repository_url}:latest"
       essential = true
 
-      portMappings = [{
-        containerPort = var.container_port
-        protocol      = "tcp"
-      }]
+      portMappings = [
+        {
+          containerPort = 443
+          protocol      = "tcp"
+        },
+        {
+          containerPort = var.container_port
+          protocol      = "tcp"
+        },
+      ]
 
       environment = [
         { name = "LITESTREAM_S3_BUCKET", value = aws_s3_bucket.data.id },
