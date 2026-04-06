@@ -16,6 +16,7 @@ from claude_agent_sdk import (
 
 from src.agents import build_options
 from src.config import PROJECT_DIR
+from src.storage import sync_content_to_s3
 
 
 @cl.on_chat_start
@@ -110,6 +111,9 @@ async def on_message(message: cl.Message):
                 thread_id=cl.context.session.thread_id,
                 metadata={"sdk_session_id": sdk_session_id},
             )
+
+    # Sync generated content to S3
+    sync_content_to_s3()
 
     # Attach any generated images inline
     elements = []

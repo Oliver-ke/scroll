@@ -1,0 +1,81 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#e8f4fd"
+    primaryBorderColor: "#1a73e8"
+    secondaryColor: "#fef3e2"
+    tertiaryColor: "#e8f5e9"
+    lineColor: "#424242"
+    fontSize: "14px"
+---
+graph LR
+    U([fa:fa-user User])
+
+    subgraph CG["1. Context Gathering"]
+        O[fa:fa-robot Orchestrator<br/>Claude Sonnet]
+        Q[Pre-writing<br/>Questions 1-6]
+    end
+
+    subgraph RP["2. Research Phase"]
+        R[fa:fa-robot Researcher Agent<br/>Claude Haiku]
+        TA[Tavily API<br/>Web Search]
+        RO[(content/research/<br/>slug.md)]
+    end
+
+    subgraph WP["3. Writing Phase"]
+        W[fa:fa-robot Writer Agent<br/>Claude Sonnet]
+        CA[Anthropic API<br/>Claude Sonnet]
+        BO[(content/blogs/<br/>slug/index.md)]
+    end
+
+    subgraph IG["4. Image Generation"]
+        GM[Google Gemini<br/>Image API]
+        IO[(content/blogs/<br/>slug/hero.png)]
+    end
+
+    subgraph QC["5. Quality Check"]
+        PL[Tavily API<br/>Plagiarism Check]
+    end
+
+    subgraph PS["6. Persistence"]
+        S3[(fa:fa-cloud S3 Bucket<br/>Sync All Content)]
+    end
+
+    DONE([fa:fa-user Report to User<br/>File paths + summary])
+
+    U -- message --> O
+    O -- ask --> Q
+    Q -. answers .-> O
+
+    O -- dispatch --> R
+    R -- HTTP --> TA
+    TA -- results --> R
+    R -- save --> RO
+
+    O -- "dispatch +<br/>research context" --> W
+    W -- HTTP --> CA
+    CA -- article --> W
+    W -- save --> BO
+
+    O -- HTTP --> GM
+    GM -- save --> IO
+
+    O -- HTTP --> PL
+    PL -- LOW risk --> S3
+    PL -. "HIGH risk<br/>revise" .-> W
+
+    S3 -- done --> DONE
+
+    style O fill:#ffc9c9,stroke:#c62828
+    style R fill:#bbdefb,stroke:#1565c0
+    style W fill:#bbdefb,stroke:#1565c0
+    style Q fill:#f5f5f5,stroke:#9e9e9e
+    style TA fill:#fff9c4,stroke:#f9a825
+    style CA fill:#fff9c4,stroke:#f9a825
+    style GM fill:#fff9c4,stroke:#f9a825
+    style PL fill:#fff9c4,stroke:#f9a825
+    style RO fill:#c8e6c9,stroke:#2e7d32
+    style BO fill:#c8e6c9,stroke:#2e7d32
+    style IO fill:#c8e6c9,stroke:#2e7d32
+    style S3 fill:#c8e6c9,stroke:#2e7d32

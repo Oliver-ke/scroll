@@ -11,6 +11,7 @@ dependencies = [
     "python-dotenv",
     "sqlalchemy[asyncio]>=2.0.48",
     "tavily-python",
+    "boto3",
 ]
 
 [project.scripts]
